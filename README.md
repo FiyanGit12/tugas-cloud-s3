@@ -2,7 +2,7 @@
 
 Aplikasi perpustakaan game berbasis web dengan penyimpanan file menggunakan **AWS S3 (LocalStack)**. Dibangun dengan React + Flask + PostgreSQL, di-deploy menggunakan Docker Compose.
 
-> **Untuk Dosen:** Ikuti bagian [Cara Menjalankan](#cara-menjalankan) di bawah — cukup butuh Docker, tidak perlu install Python atau Node.js secara manual.
+> Cukup install **Docker Desktop**, lalu jalankan satu perintah — semua service (database, storage, backend, frontend) akan berjalan otomatis.
 
 ---
 
@@ -101,11 +101,9 @@ game-library-backend     | [INFO] Booting worker with pid: ...
 ### Langkah 5 — Login sebagai Admin
 
 1. Buka http://localhost
-2. Klik tombol **Login** di pojok kanan atas
-3. Masukkan kredensial:
-   - **Username:** `admin`
-   - **Password:** `admin123`
-4. Klik **Sign In** → akan diarahkan ke Admin Dashboard
+2. Klik tombol **Login** di pojok kanan atas navbar
+3. Masukkan username dan password (lihat tabel **Kredensial Default** di bagian bawah)
+4. Klik **Sign In** → akan diarahkan ke halaman Admin Dashboard
 
 ---
 
