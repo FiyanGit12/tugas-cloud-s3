@@ -1,4 +1,14 @@
-# 🎮 GameLib — Tugas Cloud S3
+# GameLib — Tugas Cloud S3
+
+<p>
+  <img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white" alt="React"/>
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"/>
+  <img src="https://img.shields.io/badge/Flask-Python%203.11-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask"/>
+  <img src="https://img.shields.io/badge/PostgreSQL-15-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL"/>
+  <img src="https://img.shields.io/badge/AWS%20S3-LocalStack-FF9900?style=flat-square&logo=amazons3&logoColor=white" alt="S3 / LocalStack"/>
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose"/>
+  <img src="https://img.shields.io/badge/License-MIT-brightgreen?style=flat-square" alt="MIT License"/>
+</p>
 
 Aplikasi perpustakaan game berbasis web dengan penyimpanan file menggunakan **AWS S3 (LocalStack)**. Dibangun dengan React + Flask + PostgreSQL, di-deploy menggunakan Docker Compose.
 
@@ -6,26 +16,41 @@ Aplikasi perpustakaan game berbasis web dengan penyimpanan file menggunakan **AW
 
 ---
 
+## Daftar Isi
+
+- [Teknologi yang Digunakan](#teknologi-yang-digunakan)
+- [Fitur Utama](#fitur-utama)
+- [Cara Menjalankan](#cara-menjalankan)
+- [Struktur Proyek](#struktur-proyek)
+- [Arsitektur Sistem](#arsitektur-sistem)
+- [Penggunaan LocalStack S3](#penjelasan-penggunaan-localstack-s3)
+- [Troubleshooting](#troubleshooting)
+- [Kredensial Development](#kredensial-development)
+- [Anggota Kelompok](#anggota-kelompok)
+- [Lisensi](#lisensi)
+
+---
+
 ## Teknologi yang Digunakan
 
-| Layer     | Teknologi |
-|-----------|-----------|
-| Frontend  | React 19 + TypeScript + Tailwind CSS v3 |
-| Backend   | Python 3.11 + Flask + SQLAlchemy |
-| Database  | PostgreSQL 15 |
-| Storage   | AWS S3 via **LocalStack** (S3 lokal tanpa biaya AWS) |
-| Deployment| Docker Compose + Nginx |
+| Layer      | Teknologi                                   |
+|------------|----------------------------------------------|
+| Frontend   | React 19 + TypeScript + Tailwind CSS v3       |
+| Backend    | Python 3.11 + Flask + SQLAlchemy              |
+| Database   | PostgreSQL 15                                 |
+| Storage    | AWS S3 via **LocalStack** (S3 lokal, tanpa biaya AWS) |
+| Deployment | Docker Compose + Nginx                        |
 
 ---
 
 ## Fitur Utama
 
-- 📚 Browse dan search game library
-- 🔍 Filter berdasarkan genre (Action, RPG, Strategy, dll)
-- 🔐 Admin panel dengan login modal (popup)
-- 📤 Upload cover image dan file game ke S3 (LocalStack)
-- 📥 Download game via presigned URL (expire 5 menit)
-- 🗑️ Hapus game + otomatis hapus file di S3
+- Browse dan search game library
+- Filter berdasarkan genre (Action, RPG, Strategy, dll)
+- Admin panel dengan login modal (popup)
+- Upload cover image dan file game ke S3 (LocalStack)
+- Download game via presigned URL (expire 5 menit)
+- Hapus game + otomatis hapus file di S3
 
 ---
 
@@ -35,23 +60,25 @@ Aplikasi perpustakaan game berbasis web dengan penyimpanan file menggunakan **AW
 
 Pastikan sudah terinstall:
 
-- **Docker Desktop** → https://www.docker.com/products/docker-desktop/
-  - Cek: buka terminal, ketik `docker --version`
-- **Git** → https://git-scm.com/downloads
-  - Cek: `git --version`
+| Tools | Link | Cek Instalasi |
+|-------|------|----------------|
+| Docker Desktop | [Download](https://www.docker.com/products/docker-desktop/) | `docker --version` |
+| Git | [Download](https://git-scm.com/downloads) | `git --version` |
 
 ---
 
-### Langkah 1 — Clone Repository
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/FiyanGit12/tugas-cloud-s3.git
 cd tugas-cloud-s3
 ```
 
+> Jika mengalami error autentikasi saat `push` (bukan `clone`), GitHub tidak lagi mendukung login dengan password biasa. Gunakan **Personal Access Token** sebagai pengganti password — lihat [panduan resmi GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
+
 ---
 
-### Langkah 2 — Buat File Konfigurasi
+### 2. Buat File Konfigurasi
 
 Copy file `.env.example` menjadi `.env`:
 
@@ -65,18 +92,18 @@ copy .env.example .env
 cp .env.example .env
 ```
 
-> File `.env` sudah berisi nilai default yang langsung bisa dipakai untuk development/testing. Tidak perlu diubah.
+> File `.env` sudah berisi nilai default untuk development/testing dan bisa langsung dipakai tanpa diubah.
 
 ---
 
-### Langkah 3 — Jalankan Aplikasi
+### 3. Jalankan Aplikasi
 
 ```bash
 docker compose up --build
 ```
 
 Perintah ini akan:
-1. Download image yang dibutuhkan (pertama kali ±3-5 menit)
+1. Download image yang dibutuhkan (pertama kali ±3–5 menit)
 2. Build frontend dan backend
 3. Menjalankan semua service (database, storage, backend, frontend)
 
@@ -88,43 +115,38 @@ game-library-backend     | [INFO] Booting worker with pid: ...
 
 ---
 
-### Langkah 4 — Buka Aplikasi
+### 4. Buka Aplikasi
 
 | Service | URL |
 |---------|-----|
-| 🌐 **Aplikasi** | http://localhost |
-| 🔧 Backend API | http://localhost:5000/api/health |
-| 🪣 LocalStack S3 | http://localhost:4566 |
+| Aplikasi | http://localhost |
+| Backend API | http://localhost:5000/api/health |
+| LocalStack S3 | http://localhost:4566 |
 
 ---
 
-### Langkah 5 — Login sebagai Admin
+### 5. Login sebagai Admin
 
 1. Buka http://localhost
 2. Klik tombol **Login** di pojok kanan atas navbar
-3. Masukkan username dan password (lihat tabel **Kredensial Default** di bagian bawah)
+3. Masukkan username dan password (lihat [Kredensial Development](#kredensial-development))
 4. Klik **Sign In** → akan diarahkan ke halaman Admin Dashboard
 
 ---
 
-### Langkah 6 — Menambah Game (Uji Fitur S3)
+### 6. Menambah Game (Uji Fitur S3)
 
 1. Di Admin Dashboard, klik **+ Add Game**
-2. Isi form:
-   - **Title** — nama game
-   - **Developer** — nama developer
-   - **Genre** — pilih satu atau lebih genre
-   - **File Size** — ukuran file (contoh: 4.5 GB)
-   - **Description** — deskripsi singkat
-3. Upload **Cover Art** (gambar JPG/PNG)
-4. Upload **Game File** (file ZIP/RAR/EXE) → ini yang disimpan ke S3
+2. Isi form: **Title**, **Developer**, **Genre**, **File Size**, **Description**
+3. Upload **Cover Art** (JPG/PNG)
+4. Upload **Game File** (ZIP/RAR/EXE) → file ini disimpan ke S3
 5. Klik **Create Game**
 
 File akan tersimpan di **LocalStack S3** (bucket: `game-library-bucket`).
 
 ---
 
-### Langkah 7 — Uji Download dari S3
+### 7. Uji Download dari S3
 
 1. Kembali ke halaman utama (http://localhost)
 2. Klik game yang baru ditambahkan
@@ -133,9 +155,7 @@ File akan tersimpan di **LocalStack S3** (bucket: `game-library-bucket`).
 
 ---
 
-### Langkah 8 — Verifikasi File di S3 (Opsional)
-
-Cek isi bucket S3 via LocalStack:
+### 8. Verifikasi File di S3 (Opsional)
 
 ```bash
 docker compose exec localstack awslocal s3 ls s3://game-library-bucket --recursive
@@ -143,7 +163,7 @@ docker compose exec localstack awslocal s3 ls s3://game-library-bucket --recursi
 
 ---
 
-## Menghentikan Aplikasi
+### Menghentikan Aplikasi
 
 ```bash
 # Hentikan sementara (data tetap tersimpan)
@@ -192,22 +212,22 @@ tugas-cloud-s3/
 Browser
   │
   ▼
-┌─────────────────┐
-│  Nginx (port 80) │  ← Serve React frontend
-│  + API Proxy     │  ← Forward /api/* ke backend
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐        ┌──────────────────┐
-│  Flask Backend  │◄──────►│  PostgreSQL DB    │
-│  (port 5000)    │        │  (game metadata)  │
-└────────┬────────┘        └──────────────────┘
-         │
-         ▼
-┌─────────────────┐
-│  LocalStack S3  │  ← Menyimpan file game & cover
-│  (port 4566)    │
-└─────────────────┘
+┌──────────────────┐
+│  Nginx (port 80)  │  ← Serve React frontend
+│  + API Proxy      │  ← Forward /api/* ke backend
+└─────────┬────────┘
+          │
+          ▼
+┌──────────────────┐        ┌───────────────────┐
+│  Flask Backend   │◄──────►│  PostgreSQL DB     │
+│  (port 5000)     │        │  (game metadata)   │
+└─────────┬────────┘        └───────────────────┘
+          │
+          ▼
+┌──────────────────┐
+│  LocalStack S3   │  ← Menyimpan file game & cover
+│  (port 4566)     │
+└──────────────────┘
 ```
 
 ---
@@ -216,8 +236,8 @@ Browser
 
 **LocalStack** adalah emulator AWS yang berjalan secara lokal di Docker. Proyek ini menggunakannya untuk mensimulasikan layanan AWS S3 tanpa membutuhkan akun AWS atau biaya apapun.
 
-| Fitur S3 yang diimplementasikan | Keterangan |
-|---------------------------------|-----------|
+| Fitur S3 yang Diimplementasikan | Keterangan |
+|----------------------------------|------------|
 | `PutObject` | Upload file game & cover art |
 | `DeleteObject` | Hapus file saat game dihapus |
 | `generate_presigned_url` | URL download sementara (expire 5 menit) |
@@ -227,43 +247,65 @@ Browser
 
 ## Troubleshooting
 
-**Problem: Port 80 sudah dipakai**
-```bash
+<details>
+<summary><strong>Port 80 sudah dipakai</strong></summary>
+
+```yaml
 # Ganti port frontend di docker-compose.yml
 ports:
   - "8080:80"   # ganti 80 ke 8080
 # Lalu akses via http://localhost:8080
 ```
+</details>
 
-**Problem: Container backend terus restart**
+<details>
+<summary><strong>Container backend terus restart</strong></summary>
+
 ```bash
-# Lihat log backend
 docker compose logs backend
 ```
+</details>
 
-**Problem: Upload file gagal**
+<details>
+<summary><strong>Upload file gagal</strong></summary>
+
 - Pastikan LocalStack sudah healthy: `docker compose ps`
 - Cek log: `docker compose logs localstack`
+</details>
 
-**Problem: Ingin reset semua data**
+<details>
+<summary><strong>Ingin reset semua data</strong></summary>
+
 ```bash
 docker compose down -v
 docker compose up --build
 ```
+</details>
 
 ---
 
-## Kredensial Default
+## Kredensial Development
+
+> **Khusus untuk environment lokal/testing.** Kredensial ini didefinisikan di `.env.example` dan **wajib diganti** sebelum deploy ke production atau environment publik mana pun.
 
 | | |
 |-|-|
 | Admin Username | `admin` |
 | Admin Password | `admin123` |
-| Database | `gamelibrary` |
+| Database Name | `gamelibrary` |
 | DB User | `admin` |
 | DB Password | `admin123` |
 
-> ⚠️ Ganti semua password di file `.env` sebelum deploy ke production.
+---
+
+## Anggota Kelompok
+
+| Nama | NIM |
+|------|-----|
+| Alfiyan Arif Maulana Ahmad | 32602400034 |
+
+**Mata Kuliah:** Cloud Computing
+**Kelas:** B
 
 ---
 
