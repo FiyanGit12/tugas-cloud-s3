@@ -298,8 +298,6 @@ docker compose up --build
 
 ---
 
-## Anggota Kelompok
-
 | Nama | NIM |
 |------|-----|
 | Alfiyan Arif Maulana Ahmad | 32602400034 |
