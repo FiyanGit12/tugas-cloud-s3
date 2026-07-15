@@ -1,4 +1,4 @@
-# GameLib — Tugas Cloud S3
+# Game library
 
 <p>
   <img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white" alt="React"/>
